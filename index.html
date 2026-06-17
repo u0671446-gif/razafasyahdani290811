@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini UNO Game</title>
+
+<style>
+
+body{
+font-family:Arial,sans-serif;
+background:#1d3557;
+color:white;
+text-align:center;
+margin:0;
+padding:20px;
+}
+
+h1{
+margin-bottom:10px;
+}
+
+#centerCard{
+width:100px;
+height:140px;
+margin:20px auto;
+border-radius:12px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:40px;
+font-weight:bold;
+border:4px solid white;
+}
+
+#playerCards{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:10px;
+margin-top:20px;
+}
+
+.card{
+width:80px;
+height:120px;
+border-radius:10px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:30px;
+font-weight:bold;
+cursor:pointer;
+border:3px solid white;
+transition:0.2s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+#message{
+margin-top:20px;
+font-size:20px;
+}
+
+button{
+padding:10px 20px;
+font-size:18px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+margin-top:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>🎴 MINI UNO GAME 🎴</h1>
+
+<h2>Kartu Tengah</h2>
+
+<div id="centerCard"></div>
+
+<h2>Kartu Kamu</h2>
+
+<div id="playerCards"></div>
+
+<button onclick="drawCard()">Ambil Kartu</button>
+
+<div id="message"></div>
+
+<script>
+
+const colors=["red","blue","green","gold"];
+
+let deck=[];
+
+for(let color of colors){
+
+for(let i=0;i<=9;i++){
+
+deck.push({
+color:color,
+value:i
+});
+
+}
+
+}
+
+function randomCard(){
+
+return deck[Math.floor(Math.random()*deck.length)];
+
+}
+
+let center=randomCard();
+
+let player=[];
+
+for(let i=0;i<7;i++){
+
+player.push(randomCard());
+
+}
+
+function render(){
+
+const centerCard=document.getElementById("centerCard");
+
+centerCard.style.background=center.color;
+
+centerCard.innerHTML=center.value;
+
+const area=document.getElementById("playerCards");
+
+area.innerHTML="";
+
+player.forEach((card,index)=>{
+
+const div=document.createElement("div");
+
+div.className="card";
+
+div.style.background=card.color;
+
+div.innerHTML=card.value;
+
+div.onclick=()=>playCard(index);
+
+area.appendChild(div);
+
+});
+
+}
+
+function playCard(index){
+
+let card=player[index];
+
+if(
+
+card.color===center.color ||
+
+card.value===center.value
+
+){
+
+center=card;
+
+player.splice(index,1);
+
+document.getElementById("message").innerHTML="✅ Kartu berhasil dimainkan";
+
+if(player.length===1){
+
+document.getElementById("message").innerHTML="🔥 UNO !!!";
+
+}
+
+if(player.length===0){
+
+document.getElementById("message").innerHTML="🏆 Kamu Menang!";
+
+}
+
+}
+
+else{
+
+document.getElementById("message").innerHTML="❌ Kartu tidak cocok";
+
+}
+
+render();
+
+}
+
+function drawCard(){
+
+player.push(randomCard());
+
+render();
+
+}
+
+render();
+
+</script>
+<audio controls>
+  <source src="PTT-20260617-WA0071.opus" type="audio/mpeg"> 
+</audio>
+
+</body>
+</html>
